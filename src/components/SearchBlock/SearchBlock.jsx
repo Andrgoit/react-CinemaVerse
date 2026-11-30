@@ -8,12 +8,12 @@ export default function SearchBlock({ onchange }) {
   const { t } = useTranslation();
 
   const submitHandler = (e) => {
-    if (q === "") {
-      e.preventDefault();
-      return null;
-    }
     e.preventDefault();
-    onchange(q.trim());
+    const query = q.trim();
+
+    if (!query) return;
+
+    onchange(query);
     setQ("");
   };
 
