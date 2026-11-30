@@ -8,7 +8,8 @@ const updateUserInfo = async (displayName) => {
       status: "OK",
     };
   } catch (error) {
-    throw new Error(error.message);
+    console.log("error updateUserInfo:", error);
+    throw error;
   }
 };
 

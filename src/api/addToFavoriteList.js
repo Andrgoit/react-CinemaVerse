@@ -14,8 +14,8 @@ const addToFavoriteList = async (uid, movie) => {
       movie,
     };
   } catch (error) {
-    console.log("error", error);
-    throw new Error();
+    console.log("error addToFavoriteList:", error);
+    throw error;
   }
 };
 

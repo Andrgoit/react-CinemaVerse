@@ -16,8 +16,9 @@ const getUserInfo = async () => {
 
     return userCredential;
   } catch (error) {
-    toast.error("Login or password incorrect");
-    console.log("Ошибка логина", error.message, error.code);
+    toast.error(error.message);
+    console.log("error getUserInfo:", error.message, error.code);
+    throw error;
   }
 };
 

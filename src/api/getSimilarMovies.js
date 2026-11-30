@@ -22,7 +22,8 @@ async function getSimilarMovies(movie_id, lang = "en-US", page = 1) {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getSimilarMovies:", error);
+    throw error;
   }
 }
 

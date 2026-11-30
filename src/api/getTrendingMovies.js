@@ -26,7 +26,8 @@ async function getTrendingMovies(
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getTrendingMovies:", error);
+    throw error;
   }
 }
 

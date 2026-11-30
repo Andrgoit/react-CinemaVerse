@@ -19,7 +19,8 @@ async function getMovieById(movie_id, lang = "en-US") {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getMovieById:", error);
+    throw error;
   }
 }
 

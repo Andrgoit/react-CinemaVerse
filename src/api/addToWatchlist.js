@@ -14,8 +14,8 @@ const addToWatchlist = async (uid, movie) => {
       movie,
     };
   } catch (error) {
-    console.log("error", error);
-    throw new Error();
+    console.log("error addToWatchlist:", error);
+    throw error;
   }
 };
 

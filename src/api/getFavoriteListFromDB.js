@@ -10,7 +10,8 @@ const getFavoriteListFromDB = async (uid) => {
     }
     return null;
   } catch (error) {
-    throw new Error(error.message);
+    console.log("error getFavoriteListFromDB:", error);
+    throw error;
   }
 };
 

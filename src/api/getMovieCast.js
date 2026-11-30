@@ -22,7 +22,8 @@ async function getMovieCast(movie_id, lang = "en-US") {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getMovieCast:", error);
+    throw error;
   }
 }
 

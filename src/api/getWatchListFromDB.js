@@ -13,7 +13,8 @@ const getWatchListFromDB = async (uid) => {
 
     return null;
   } catch (error) {
-    throw new Error(error.message);
+    console.log("error getWatchListFromDB:", error);
+    throw error;
   }
 };
 

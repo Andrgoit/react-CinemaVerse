@@ -12,8 +12,8 @@ const creatUser = async (uid, user) => {
       ...user,
     };
   } catch (error) {
-    console.log("error", error);
-    throw new Error();
+    console.log("error creatUser:", error);
+    throw error;
   }
 };
 

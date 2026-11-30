@@ -19,7 +19,8 @@ async function getUpcomingMovies(page = "1", lang = "en-US") {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getUpcomingMovies:", error);
+    throw error;
   }
 }
 

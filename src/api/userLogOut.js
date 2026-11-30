@@ -10,7 +10,8 @@ const userLogOut = async () => {
     };
   } catch (error) {
     toast.error("LogOut error");
-    console.log("LogOut error", error.message, error.code);
+    console.log("error LogOut:", error.message, error.code);
+    throw error;
   }
 };
 

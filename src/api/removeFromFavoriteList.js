@@ -10,8 +10,8 @@ const removeFromFavoriteList = async (uid, id) => {
       id,
     };
   } catch (error) {
-    console.log("error", error);
-    throw new Error();
+    console.log("error removeFromFavoriteList:", error);
+    throw error;
   }
 };
 

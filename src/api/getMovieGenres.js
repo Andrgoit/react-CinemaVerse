@@ -19,7 +19,8 @@ async function getMovieGenres(lang = "en-US") {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getMovieGenres:", error);
+    throw error;
   }
 }
 

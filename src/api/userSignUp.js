@@ -12,7 +12,8 @@ const userSignUp = async (email, password) => {
     return user;
   } catch (error) {
     toast.error(error.message);
-    console.log("Ошибка регистрации", error.message, error.code);
+    console.log("error userSignUp:", error.message, error.code);
+    throw error;
   }
 };
 

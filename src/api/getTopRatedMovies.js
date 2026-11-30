@@ -19,7 +19,8 @@ async function getTopRatedMovies(page = "1", lang = "en-US") {
     }
     throw new Error();
   } catch (error) {
-    console.log("error", error);
+    console.log("error getTopRatedMovies:", error);
+    throw error;
   }
 }
 
