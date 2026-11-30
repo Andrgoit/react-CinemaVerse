@@ -13,7 +13,7 @@ export default function SearchBlock({ onchange }) {
       return null;
     }
     e.preventDefault();
-    onchange(q);
+    onchange(q.trim());
     setQ("");
   };
 
@@ -30,7 +30,7 @@ export default function SearchBlock({ onchange }) {
               value={q}
               className={styles.input}
               placeholder={t("searchPlaceholder")}
-              onChange={(e) => setQ(e.target.value.trim())}
+              onChange={(e) => setQ(e.target.value)}
             />
           </form>
         </div>
