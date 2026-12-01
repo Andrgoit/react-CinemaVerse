@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { auth, onAuthStateChanged } from "@/firebaseConfig";
+import { toast } from "react-toastify";
 import { logIn, logOut } from "@/redux/userSlice";
 import { clearWatchList, loadWatchList } from "@/redux/watchlistSlice";
 import { clearFavoriteList, loadFavoriteList } from "@/redux/favoriteSlice";
@@ -39,23 +40,37 @@ export default function LoginButton() {
   }, [dispatch]);
 
   const userLogout = async () => {
-    const res = await userLogOut();
-    if (res.status === "OK") {
-      dispatch(logOut());
-      dispatch(clearWatchList());
-      dispatch(clearFavoriteList());
+    try {
+      const res = await userLogOut();
+      if (res.status === "OK") {
+        dispatch(logOut());
+        dispatch(clearWatchList());
+        dispatch(clearFavoriteList());
+      }
+    } catch (error) {
+      toast.error("User Logout failed");
+      console.log("error LogOut:", error.message, error.code);
     }
   };
 
   const getMoviesFromDB = async (uid) => {
-    const getFavoritListResult = await getFavoriteListFromDB(uid);
-    if (getFavoritListResult) {
-      dispatch(loadFavoriteList(getFavoritListResult));
+    try {
+      const getFavoritListResult = await getFavoriteListFromDB(uid);
+      if (getFavoritListResult) {
+        dispatch(loadFavoriteList(getFavoritListResult));
+      }
+    } catch (error) {
+      toast.error("Failed to load favorite list");
+      console.log("error getMoviesFromDB:", error.message, error.code);
     }
-
-    const getWatchListResult = await getWatchListFromDB(uid);
-    if (getWatchListResult) {
-      dispatch(loadWatchList(getWatchListResult));
+    try {
+      const getWatchListResult = await getWatchListFromDB(uid);
+      if (getWatchListResult) {
+        dispatch(loadWatchList(getWatchListResult));
+      }
+    } catch (error) {
+      toast.error("Failed to load watchlist");
+      console.log("error getMoviesFromDB:", error.message, error.code);
     }
   };
 
@@ -81,6 +96,7 @@ export default function LoginButton() {
       dispatch(logIn({ email, accessToken, uid, displayName }));
       getMoviesFromDB(uid);
     } catch (error) {
+      toast.error("Login failed");
       console.log("error", error.message);
     }
   };
@@ -105,6 +121,7 @@ export default function LoginButton() {
         dispatch(logIn({ email, accessToken, uid, displayName }));
       }
     } catch (error) {
+      toast.error("SigUp  failed");
       console.log("error", error.message);
     }
   };

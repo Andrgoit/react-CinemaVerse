@@ -1,5 +1,4 @@
 import { auth, onAuthStateChanged } from "@/firebaseConfig";
-import { toast } from "react-toastify";
 
 const getUserInfo = async () => {
   try {
@@ -16,7 +15,6 @@ const getUserInfo = async () => {
 
     return userCredential;
   } catch (error) {
-    toast.error(error.message);
     console.log("error getUserInfo:", error.message, error.code);
     throw error;
   }

@@ -1,5 +1,4 @@
 import { auth, signInWithEmailAndPassword } from "@/firebaseConfig";
-import { toast } from "react-toastify";
 
 const userLogIn = async (email, password) => {
   try {
@@ -12,7 +11,6 @@ const userLogIn = async (email, password) => {
 
     return user;
   } catch (error) {
-    toast.error("Login or password incorrect");
     console.log("error userLogIn:", error.message, error.code);
     throw error;
   }

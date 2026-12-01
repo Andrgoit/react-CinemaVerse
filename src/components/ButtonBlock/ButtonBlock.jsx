@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useSelector, useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 import {
   addMovieToWatchList,
   removeMovieFromWatchList,
@@ -32,31 +33,52 @@ export default function ButtonBlock({ movieDitails }) {
   const isMovieToWatchListAdded = watchList[id];
 
   const addWatchMovie = async () => {
-    const movie = { id, poster_path, title, release_date, genres };
-    const result = await addToWatchlist(uid, movie);
-    if (result.status === "OK") {
-      dispatch(addMovieToWatchList(movie));
+    try {
+      const movie = { id, poster_path, title, release_date, genres };
+      const result = await addToWatchlist(uid, movie);
+      if (result.status === "OK") {
+        dispatch(addMovieToWatchList(movie));
+      }
+    } catch (error) {
+      toast.error("Failed to add movie");
+      console.log("error", error);
     }
   };
 
   const removeWatchMovie = async () => {
-    const result = await removeFromWatchlist(uid, id);
-    if (result.status === "OK") {
-      dispatch(removeMovieFromWatchList(id.toString()));
+    try {
+      const result = await removeFromWatchlist(uid, id);
+      if (result.status === "OK") {
+        dispatch(removeMovieFromWatchList(id.toString()));
+      }
+    } catch (error) {
+      toast.error("Failed to delete movie");
+      console.log("error", error);
     }
   };
 
   const addFavoriteMovie = async () => {
-    const movie = { id, poster_path, title, release_date, genres };
-    const result = await addToFavoriteList(uid, movie);
-    if (result.status === "OK") {
-      dispatch(addMovieToFavoriteList(movie));
+    try {
+      const movie = { id, poster_path, title, release_date, genres };
+      const result = await addToFavoriteList(uid, movie);
+      if (result.status === "OK") {
+        dispatch(addMovieToFavoriteList(movie));
+      }
+    } catch (error) {
+      toast.error("Failed to add movie");
+      console.log("error", error);
     }
   };
+
   const removeFavoriteMovie = async () => {
-    const result = await removeFromFavoriteList(uid, id);
-    if (result.status === "OK") {
-      dispatch(removeMovieFromFavoriteList(id.toString()));
+    try {
+      const result = await removeFromFavoriteList(uid, id);
+      if (result.status === "OK") {
+        dispatch(removeMovieFromFavoriteList(id.toString()));
+      }
+    } catch (error) {
+      toast.error("Failed to delete movie");
+      console.log("error", error);
     }
   };
 
