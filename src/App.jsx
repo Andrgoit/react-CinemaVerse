@@ -11,7 +11,6 @@ const NotFoundPage = lazy(() => import("@/pages/NotFoundPage/NotFoundPage"));
 const Layout = lazy(() => import("@/components/Layout/Layout"));
 
 import { PrivateRoute, Loader } from "@/components";
-import "./index.css";
 
 function App() {
   return (
