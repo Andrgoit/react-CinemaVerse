@@ -1,10 +1,3 @@
-.link {
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  color: var(--color-text);
-}
-
 .cardList {
   display: flex;
   flex-wrap: wrap;
@@ -12,7 +5,14 @@
   gap: var(--space-5);
 }
 
-.cardWrapper {
+.card {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.link {
   flex: 0 1 280px;
   width: 100%;
   height: auto;
@@ -39,7 +39,7 @@
   }
 }
 
-.cardWrapper:hover {
+.link:hover {
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-3px);
 }
