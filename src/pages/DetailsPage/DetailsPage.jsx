@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import {
   getMovieById,
@@ -34,43 +35,74 @@ export default function DetailsPage() {
   const lang = i18n.language;
   const page = 1;
 
-  useEffect(() => {
-    async function fetchMovieDitails() {
+  const fetchMovieDitails = async (movie_id, lang) => {
+    try {
       const { data } = await getMovieById(movie_id, lang);
       setMovieDitails(data);
+    } catch (error) {
+      toast.error("Movie Ditails failed");
+      console.log("error fetchMovieDitails:", error.message);
+      setMovieDitails(null);
     }
+  };
 
-    async function fetchMovieCast() {
+  const fetchMovieCast = async (movie_id, lang) => {
+    try {
       const { data } = await getMovieCast(movie_id, lang);
       setMovieCast(data.cast.slice(0, 10));
+    } catch (error) {
+      console.log("error fetchMovieCast:", error.message);
+      setMovieCast([]);
     }
+  };
 
-    async function fetchMovieReviews() {
+  const fetchMovieReviews = async (movie_id, lang, page) => {
+    try {
       const { data } = await getMovieReviews(movie_id, lang, page);
       setMovieReviews(data.results);
+    } catch (error) {
+      console.log("error fetchMovieReviews:", error.message);
+      setMovieReviews([]);
     }
+  };
 
-    async function fetchMovieTrailers() {
+  const fetchMovieTrailers = async (movie_id, lang) => {
+    try {
       const { data } = await getMovieTrailers(movie_id, lang);
       setMovieTrailers(data.results.slice(0, 10));
+    } catch (error) {
+      console.log("error fetchMovieTrailers:", error.message);
+      setMovieTrailers([]);
     }
+  };
 
-    async function fetchSimilarMovies() {
+  const fetchSimilarMovies = async (movie_id, lang, page) => {
+    try {
       const { data } = await getSimilarMovies(movie_id, lang, page);
       setSimilarMovies(data.results);
+    } catch (error) {
+      console.log("error fetchSimilarMovies:", error.message);
+      setSimilarMovies([]);
     }
+  };
 
-    async function fetchMovieGenres() {
+  const fetchMovieGenres = async (lang) => {
+    try {
       const { data } = await getMovieGenres(lang);
       setGenres(data.genres);
+    } catch (error) {
+      console.log("error fetchMovieGenres:", error.message);
+      setGenres([]);
     }
+  };
 
-    fetchMovieDitails();
-    fetchMovieCast();
-    fetchMovieReviews();
-    fetchMovieTrailers();
-    fetchSimilarMovies();
-    fetchMovieGenres();
+  useEffect(() => {
+    fetchMovieDitails(movie_id, lang);
+    fetchMovieCast(movie_id, lang);
+    fetchMovieReviews(movie_id, lang, page);
+    fetchMovieTrailers(movie_id, lang);
+    fetchSimilarMovies(movie_id, lang, page);
+    fetchMovieGenres(lang);
   }, [lang, movie_id]);
 
   return (
