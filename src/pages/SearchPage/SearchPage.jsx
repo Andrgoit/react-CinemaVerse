@@ -12,11 +12,11 @@ import {
 import { getMovieByQuery, getMovieGenres } from "@/api";
 
 export default function SearchPage() {
-  const [movies, setMovies] = useState({});
+  const [movies, setMovies] = useState([]);
   const [genres, setGenres] = useState([]);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get("query");
+  const query = searchParams.get("query") || "";
   const page = Number(searchParams.get("page") || 1);
   const { total_pages } = movies;
   const listRef = useRef(null);
@@ -33,7 +33,7 @@ export default function SearchPage() {
   };
 
   const inputHandler = (value) => {
-    setSearchParams({ query: value, page: page });
+    setSearchParams({ query: value, page: 1 });
   };
 
   useEffect(() => {
@@ -44,22 +44,34 @@ export default function SearchPage() {
   }, [page]);
 
   useEffect(() => {
-    async function fetchMovieGenres() {
-      const { data } = await getMovieGenres(lang);
-      setGenres(data.genres);
-    }
-    fetchMovieGenres();
+    fetchMovieGenres(lang);
   }, [lang]);
 
   useEffect(() => {
     if (query.length > 0) {
-      async function fetchMovieByQuery() {
-        const { data } = await getMovieByQuery(query, page, lang);
-        setMovies(data);
-      }
-      fetchMovieByQuery();
+      fetchMovieByQuery(query, page, lang);
     }
   }, [query, page, lang]);
+
+  const fetchMovieGenres = async (lang) => {
+    try {
+      const { data } = await getMovieGenres(lang);
+      setGenres(data.genres);
+    } catch (error) {
+      setGenres([]);
+      console.log("error", error.message);
+    }
+  };
+
+  const fetchMovieByQuery = async (query, page, lang) => {
+    try {
+      const { data } = await getMovieByQuery(query, page, lang);
+      setMovies(data);
+    } catch (error) {
+      setMovies([]);
+      console.log("error", error.message);
+    }
+  };
 
   return (
     <section>

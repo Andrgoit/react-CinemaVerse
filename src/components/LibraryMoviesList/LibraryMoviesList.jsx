@@ -71,7 +71,7 @@ export default function LibraryMoviesList({ movies = [] }) {
     );
   });
 
-  return !movies.length > 0 ? (
+  return movies.length === 0 ? (
     <EmptyList />
   ) : (
     <ul className={styles.cardList}>{elements}</ul>

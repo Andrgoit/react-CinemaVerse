@@ -108,7 +108,7 @@ export default function LoginButton() {
         dispatch(logIn({ email, accessToken, uid, displayName }));
       }
     } catch (error) {
-      toast.error("SigUp  failed");
+      toast.error("Sig up  failed");
       console.log("error", error.message);
     }
   };

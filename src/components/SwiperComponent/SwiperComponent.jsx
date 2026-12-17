@@ -18,7 +18,7 @@ export default function SwiperComponent({ movies = [], genres = [] }) {
   const posterSize = imgSizes.posterSizes.w342;
 
   const elements = movies.map((movie) => {
-    const { id, poster_path, title, release_date, genre_ids } = movie;
+    const { id, poster_path, title, release_date, genre_ids = [] } = movie;
     // ------------------------------------
     const normalizedGenres = genres
       .map((genre) => (genre_ids.includes(genre.id) ? genre.name : null))
