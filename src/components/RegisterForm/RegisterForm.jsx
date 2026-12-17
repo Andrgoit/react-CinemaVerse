@@ -48,9 +48,9 @@ export default function RegisterForm({ userSignUping, formChanger }) {
       confirmPassword: "",
     },
     validate,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       const { email, password, displayName } = values;
-      userSignUping({ email, password, displayName });
+      await userSignUping({ email, password, displayName });
 
       formik.resetForm({
         email: "",
@@ -72,14 +72,7 @@ export default function RegisterForm({ userSignUping, formChanger }) {
 
   return (
     <>
-      <form
-        //   initial={{ opacity: 0, scale: 0.5 }}
-        //   animate={{ opacity: 1, scale: 1 }}
-        //   transition={{ duration: 0.8 }}
-
-        onSubmit={formik.handleSubmit}
-        className={styles.form}
-      >
+      <form onSubmit={formik.handleSubmit} className={styles.form}>
         <h2 className={styles.title}>{t("registerForm.title")}</h2>
         <div className="w-full">
           <div className={styles.inputWrapper}>

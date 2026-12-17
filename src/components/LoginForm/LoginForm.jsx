@@ -30,8 +30,8 @@ export default function LoginForm({ userLogination, formChanger }) {
   const formik = useFormik({
     initialValues: { login: "", password: "" },
     validate,
-    onSubmit: (values) => {
-      userLogination(values);
+    onSubmit: async (values) => {
+      await userLogination(values);
 
       formik.resetForm({ login: "", password: "" });
     },
@@ -39,14 +39,7 @@ export default function LoginForm({ userLogination, formChanger }) {
 
   return (
     <>
-      <form
-        //   initial={{ opacity: 0, scale: 0.5 }}
-        //   animate={{ opacity: 1, scale: 1 }}
-        //   transition={{ duration: 0.8 }}
-
-        onSubmit={formik.handleSubmit}
-        className={styles.form}
-      >
+      <form onSubmit={formik.handleSubmit} className={styles.form}>
         <h2 className={styles.title}>{t("loginForm.title")}</h2>
         <div className="w-full">
           <div className={styles.inputWrapper}>
