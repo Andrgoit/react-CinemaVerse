@@ -7,6 +7,7 @@ const initialState = {
     uid: null,
     displayName: null,
   },
+  isInitialized: false,
 };
 
 export const userSlice = createSlice({
@@ -25,9 +26,12 @@ export const userSlice = createSlice({
       state.user.uid = null;
       state.user.displayName = null;
     },
+    userInitialization: (state, { payload }) => {
+      state.isInitialized = payload;
+    },
   },
 });
 
-export const { logIn, logOut } = userSlice.actions;
+export const { logIn, logOut, userInitialization } = userSlice.actions;
 
 export default userSlice.reducer;

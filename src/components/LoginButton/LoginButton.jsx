@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { auth, onAuthStateChanged } from "@/firebaseConfig";
 import { toast } from "react-toastify";
 import { logIn, logOut } from "@/redux/userSlice";
 import { clearWatchList, loadWatchList } from "@/redux/watchlistSlice";
@@ -27,18 +26,6 @@ export default function LoginButton() {
   const userName = useSelector((state) => state.user.user.displayName);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        const { email, accessToken, uid, displayName } = user;
-        getMoviesFromDB(uid);
-        dispatch(logIn({ email, accessToken, uid, displayName }));
-      } else {
-        dispatch(logOut());
-      }
-    });
-  }, [dispatch]);
-
   const userLogout = async () => {
     try {
       const res = await userLogOut();
@@ -51,6 +38,19 @@ export default function LoginButton() {
       toast.error("User Logout failed");
       console.log("error LogOut:", error.message, error.code);
     }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setIsLogin(true);
+  };
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const formChanger = () => {
+    setIsLogin(!isLogin);
   };
 
   const getMoviesFromDB = async (uid) => {
@@ -74,19 +74,6 @@ export default function LoginButton() {
     }
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setIsLogin(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const formChanger = () => {
-    setIsLogin(!isLogin);
-  };
-
   const userLogination = async (user) => {
     const { login, password } = user;
     closeModal();
@@ -94,7 +81,7 @@ export default function LoginButton() {
       const userLoginresult = await userLogIn(login, password);
       const { email, accessToken, uid, displayName } = userLoginresult;
       dispatch(logIn({ email, accessToken, uid, displayName }));
-      getMoviesFromDB(uid);
+      await getMoviesFromDB(uid);
     } catch (error) {
       toast.error("Login failed");
       console.log("error", error.message);
